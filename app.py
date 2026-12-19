@@ -24,7 +24,16 @@ with reset_col:
 
 with st.sidebar:
     st.header("⚙️ Store & AI Settings")
-    default_key = st.secrets.get("GEMINI_API_KEY", "") if hasattr(st, "secrets") else ""; api_key = st.text_input("Gemini API Key", value=default_key, type="password", placeholder="Auto-loaded from Cloud Secrets")
+    try:
+        secret_key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        secret_key = ""
+
+    if secret_key:
+        api_key = secret_key
+        st.success("🟢 AI Engine Connected (Secured)")
+    else:
+        api_key = st.text_input("Gemini API Key", type="password", placeholder="AIzaSy...")
     store_type = st.selectbox("Store Category", ["Pharmacy / Medical Store", "Grocery / Kirana Store"])
     advisor_lang = st.radio("Advisor Language", ["Hindi", "Hinglish", "English"], horizontal=True)
     lead_time = st.slider("Distributor Delivery Lead Time (Days)", min_value=1, max_value=10, value=3)
@@ -226,3 +235,4 @@ if uploaded:
 
     except Exception as e:
         st.error(f"Error: {e}")
+
