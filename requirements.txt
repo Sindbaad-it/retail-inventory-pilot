@@ -1,0 +1,9 @@
+﻿streamlit
+pandas
+numpy
+openpyxl
+xlrd
+google-genai
+pydantic
+scikit-learn
+mlxtend
